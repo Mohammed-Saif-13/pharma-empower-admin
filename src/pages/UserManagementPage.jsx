@@ -124,19 +124,19 @@ const UserManagementPage = () => {
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900">User Management</h1>
-                    <p className="text-gray-500 mt-1">Manage registered users</p>
+                    <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">User Management</h1>
+                    <p className="text-gray-500 mt-1 text-sm lg:text-base">Manage registered users</p>
                 </div>
-                <Button>
+                <Button className="w-full sm:w-auto">
                     <UserPlus className="h-4 w-4 mr-2" />
                     Add New User
                 </Button>
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-6">
                 <StatsCard title="Total Users" value={stats.total} />
                 <StatsCard title="Active" value={stats.active} color="text-green-600" />
                 <StatsCard title="Blocked" value={stats.blocked} color="text-red-600" />
@@ -151,24 +151,26 @@ const UserManagementPage = () => {
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {/* Search & Filters */}
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                         <SearchBar
                             value={searchQuery}
                             onChange={setSearchQuery}
                             placeholder="Search by name or email..."
                         />
-                        <FilterDropdown
-                            label="Status"
-                            options={statusFilterOptions}
-                            value={filters.status}
-                            onChange={(value) => updateFilter("status", value)}
-                        />
-                        {hasActiveFilters && (
-                            <Button variant="ghost" onClick={clearAllFilters} className="gap-2">
-                                <X className="h-4 w-4" />
-                                Clear
-                            </Button>
-                        )}
+                        <div className="flex gap-2 flex-shrink-0">
+                            <FilterDropdown
+                                label="Status"
+                                options={statusFilterOptions}
+                                value={filters.status}
+                                onChange={(value) => updateFilter("status", value)}
+                            />
+                            {hasActiveFilters && (
+                                <Button variant="ghost" onClick={clearAllFilters} className="gap-2 whitespace-nowrap">
+                                    <X className="h-4 w-4" />
+                                    <span className="hidden sm:inline">Clear</span>
+                                </Button>
+                            )}
+                        </div>
                     </div>
 
                     {/* Active Filters */}

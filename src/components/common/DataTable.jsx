@@ -26,7 +26,7 @@ const DataTable = ({ columns, data, isLoading, emptyMessage = 'No data available
     }
 
     return (
-        <div className="rounded-md border">
+        <div className="rounded-md border overflow-x-auto">
             <Table>
                 <TableHeader>
                     <TableRow>

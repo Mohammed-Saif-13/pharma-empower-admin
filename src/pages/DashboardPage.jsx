@@ -3,8 +3,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import StatsCard from "@/components/common/StatsCard";
 import { Newspaper, Users, MessageSquare, TrendingUp, BookOpen, Briefcase, Eye, Clock } from "lucide-react";
 import { mockNewsData, mockUsersData, mockContactsData, mockCoursesData, mockJobsData } from "@/data/mockData";
+import { useNavigate } from "react-router-dom";
 
 const DashboardPage = () => {
+    const navigate = useNavigate();
     // Calculate stats from all data sources
     const stats = useMemo(() => ({
         news: {
@@ -42,13 +44,13 @@ const DashboardPage = () => {
     return (
         <div className="space-y-6">
             {/* Welcome Section */}
-            <div>
-                <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-                <p className="text-gray-500 mt-1">Overview of your platform's performance</p>
+            <div className="mb-6">
+                <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">Dashboard</h1>
+                <p className="text-gray-500 mt-1 text-sm lg:text-base">Overview of your platform's performance</p>
             </div>
 
             {/* Main Stats Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-6">
                 <StatsCard
                     title="Total News Articles"
                     value={stats.news.total}
@@ -76,7 +78,7 @@ const DashboardPage = () => {
             </div>
 
             {/* Secondary Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 lg:gap-4 mb-6">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-gray-600">
@@ -216,17 +218,31 @@ const DashboardPage = () => {
                     <CardDescription>Common tasks and shortcuts</CardDescription>
                 </CardHeader>
                 <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 border rounded-lg hover:border-primary cursor-pointer transition-colors">
+                    {/* Manage News */}
+                    <div
+                        className="p-4 border rounded-lg hover:border-primary hover:shadow-md cursor-pointer transition-all"
+                        onClick={() => navigate('/news')}
+                    >
                         <Newspaper className="h-6 w-6 text-primary mb-2" />
                         <h3 className="font-semibold">Manage News</h3>
                         <p className="text-sm text-gray-500">Control article visibility</p>
                     </div>
-                    <div className="p-4 border rounded-lg hover:border-primary cursor-pointer transition-colors">
+
+                    {/* View Users */}
+                    <div
+                        className="p-4 border rounded-lg hover:border-primary hover:shadow-md cursor-pointer transition-all"
+                        onClick={() => navigate('/users')}
+                    >
                         <Users className="h-6 w-6 text-primary mb-2" />
                         <h3 className="font-semibold">View Users</h3>
                         <p className="text-sm text-gray-500">Manage user accounts</p>
                     </div>
-                    <div className="p-4 border rounded-lg hover:border-primary cursor-pointer transition-colors">
+
+                    {/* Review Messages */}
+                    <div
+                        className="p-4 border rounded-lg hover:border-primary hover:shadow-md cursor-pointer transition-all"
+                        onClick={() => navigate('/contacts')}
+                    >
                         <MessageSquare className="h-6 w-6 text-primary mb-2" />
                         <h3 className="font-semibold">Review Messages</h3>
                         <p className="text-sm text-gray-500">Check contact submissions</p>

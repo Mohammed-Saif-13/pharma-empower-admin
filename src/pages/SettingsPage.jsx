@@ -102,20 +102,22 @@ const SettingsPage = () => {
 
     return (
         <div className="space-y-6">
-            <div>
-                <h1 className="text-3xl font-bold text-gray-900">Settings</h1>
-                <p className="text-gray-500 mt-1">Manage your account and system preferences</p>
+            {/* ✅ RESPONSIVE HEADER */}
+            <div className="mb-6">
+                <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">Settings</h1>
+                <p className="text-gray-500 mt-1 text-sm lg:text-base">Manage your account and system preferences</p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* ✅ RESPONSIVE GRID */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
                 {/* Profile Settings */}
                 <Card>
                     <CardHeader>
                         <div className="flex items-center gap-2">
                             <User className="h-5 w-5 text-primary" />
-                            <CardTitle>Profile Settings</CardTitle>
+                            <CardTitle className="text-base lg:text-lg">Profile Settings</CardTitle>
                         </div>
-                        <CardDescription>Update your personal information</CardDescription>
+                        <CardDescription className="text-sm">Update your personal information</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div>
@@ -150,7 +152,7 @@ const SettingsPage = () => {
                                 value={profileData.bio}
                                 onChange={(e) => setProfileData({ ...profileData, bio: e.target.value })}
                                 rows={3}
-                                className="w-full px-3 py-2 rounded-md border border-input bg-background"
+                                className="w-full px-3 py-2 rounded-md border border-input bg-background text-sm"
                             />
                         </div>
                         <Button onClick={handleProfileUpdate} className="w-full">
@@ -165,9 +167,9 @@ const SettingsPage = () => {
                     <CardHeader>
                         <div className="flex items-center gap-2">
                             <Lock className="h-5 w-5 text-primary" />
-                            <CardTitle>Change Password</CardTitle>
+                            <CardTitle className="text-base lg:text-lg">Change Password</CardTitle>
                         </div>
-                        <CardDescription>Update your account password</CardDescription>
+                        <CardDescription className="text-sm">Update your account password</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div>
@@ -244,9 +246,9 @@ const SettingsPage = () => {
                     <CardHeader>
                         <div className="flex items-center gap-2">
                             <Bell className="h-5 w-5 text-primary" />
-                            <CardTitle>Notification Preferences</CardTitle>
+                            <CardTitle className="text-base lg:text-lg">Notification Preferences</CardTitle>
                         </div>
-                        <CardDescription>Manage how you receive notifications</CardDescription>
+                        <CardDescription className="text-sm">Manage how you receive notifications</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="flex items-center justify-between">
@@ -321,9 +323,9 @@ const SettingsPage = () => {
                     <CardHeader>
                         <div className="flex items-center gap-2">
                             <Shield className="h-5 w-5 text-primary" />
-                            <CardTitle>System Settings</CardTitle>
+                            <CardTitle className="text-base lg:text-lg">System Settings</CardTitle>
                         </div>
-                        <CardDescription>Configure system-wide options</CardDescription>
+                        <CardDescription className="text-sm">Configure system-wide options</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="flex items-center justify-between">
@@ -385,25 +387,25 @@ const SettingsPage = () => {
             {/* Danger Zone */}
             <Card className="border-red-200">
                 <CardHeader>
-                    <CardTitle className="text-red-600">Danger Zone</CardTitle>
-                    <CardDescription>Irreversible and destructive actions</CardDescription>
+                    <CardTitle className="text-red-600 text-base lg:text-lg">Danger Zone</CardTitle>
+                    <CardDescription className="text-sm">Irreversible and destructive actions</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                    <div className="flex items-center justify-between p-4 border border-red-200 rounded-lg">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 border border-red-200 rounded-lg">
                         <div>
                             <p className="font-medium text-sm">Clear All Cache</p>
                             <p className="text-xs text-gray-500">Remove all cached data</p>
                         </div>
-                        <Button variant="outline" className="text-red-600 border-red-300">
+                        <Button variant="outline" className="text-red-600 border-red-300 w-full sm:w-auto">
                             Clear Cache
                         </Button>
                     </div>
-                    <div className="flex items-center justify-between p-4 border border-red-200 rounded-lg">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 border border-red-200 rounded-lg">
                         <div>
                             <p className="font-medium text-sm">Reset to Default</p>
                             <p className="text-xs text-gray-500">Restore factory settings</p>
                         </div>
-                        <Button variant="outline" className="text-red-600 border-red-300">
+                        <Button variant="outline" className="text-red-600 border-red-300 w-full sm:w-auto">
                             Reset Settings
                         </Button>
                     </div>

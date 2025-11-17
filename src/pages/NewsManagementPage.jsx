@@ -95,19 +95,19 @@ const NewsManagementPage = () => {
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900">News Management</h1>
-                    <p className="text-gray-500 mt-1">Control article visibility on main website</p>
+                    <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">News Management</h1>
+                    <p className="text-gray-500 mt-1 text-sm lg:text-base">Control article visibility on main website</p>
                 </div>
-                <Button onClick={refetch} disabled={isLoading}>
+                <Button onClick={refetch} disabled={isLoading} className="w-full sm:w-auto">
                     <RefreshCw className={`h-4 w-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />
                     Refresh
                 </Button>
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-3 lg:gap-4 mb-6">
                 <StatsCard title="Total Articles" value={stats.total} icon={Newspaper} />
                 <StatsCard title="Visible" value={stats.visible} color="text-green-600" />
                 <StatsCard title="Hidden" value={stats.hidden} color="text-gray-600" />
@@ -121,11 +121,19 @@ const NewsManagementPage = () => {
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {/* Search */}
-                    <SearchBar
-                        value={searchQuery}
-                        onChange={setSearchQuery}
-                        placeholder="Search by title or source..."
-                    />
+                    <div className="flex flex-col sm:flex-row gap-2">
+                        <SearchBar
+                            value={searchQuery}
+                            onChange={setSearchQuery}
+                            placeholder="Search by title or source..."
+                        />
+                        {hasActiveFilters && (
+                            <Button variant="ghost" onClick={clearAllFilters} className="gap-2 whitespace-nowrap flex-shrink-0">
+                                <X className="h-4 w-4" />
+                                <span className="hidden sm:inline">Clear</span>
+                            </Button>
+                        )}
+                    </div>
 
                     {/* Active Filters */}
                     {hasActiveFilters && (

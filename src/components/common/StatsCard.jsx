@@ -25,7 +25,7 @@ const StatsCard = ({ title, value, icon: Icon, color = "text-gray-600", onClick 
                     </CardTitle>
                     {Icon && (
                         <div className={cn(
-                            "h-10 w-10 rounded-lg flex items-center justify-center",
+                            "h-10 w-10 rounded-lg flex items-center justify-center flex-shrink-0",
                             color === "text-green-600" && "bg-green-100",
                             color === "text-blue-600" && "bg-blue-100",
                             color === "text-red-600" && "bg-red-100",
@@ -41,7 +41,7 @@ const StatsCard = ({ title, value, icon: Icon, color = "text-gray-600", onClick 
                 </div>
             </CardHeader>
             <CardContent>
-                <p className={`text-2xl font-bold ${color}`}>{value}</p>
+                <p className={`text-xl lg:text-2xl font-bold ${color}`}>{value}</p>
             </CardContent>
         </Card>
     );

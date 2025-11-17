@@ -61,16 +61,16 @@ const LoginPage = () => {
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 px-4">
             <Card className="w-full max-w-md shadow-2xl">
                 <CardHeader className="space-y-4 text-center">
-                    {/* Logo with White Background */}
-                    <div className="">
+                    {/* Logo */}
+                    <div className="mx-auto bg-white rounded-2xl p-3 lg:p-4 shadow-xl">
                         <img
                             src="/logo.jpg"
                             alt="PES Logo"
-                            className="h-28 w-auto object-contain mx-auto"
+                            className="h-16 lg:h-20 w-auto object-contain mx-auto"
                         />
                     </div>
-                    <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
-                    <CardDescription>
+                    <CardTitle className="text-xl lg:text-2xl font-bold">Admin Login</CardTitle>
+                    <CardDescription className="text-sm lg:text-base">
                         Sign in to access the Pharma Empower Solutions admin panel
                     </CardDescription>
                 </CardHeader>
